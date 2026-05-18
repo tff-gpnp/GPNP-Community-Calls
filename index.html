@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPNP Calls — Greater Pittsburgh Nonprofit Partnership</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d2240;
+    --teal: #1a7f74;
+    --teal-light: #2aaa9c;
+    --gold: #e8a020;
+    --gold-light: #f5c060;
+    --cream: #faf7f2;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --muted: #5a6a7a;
+    --card-bg: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+    padding: 72px 40px 80px;
+    text-align: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 15% 50%, rgba(26,127,116,.28) 0%, transparent 70%),
+      radial-gradient(ellipse 55% 55% at 85% 20%, rgba(232,160,32,.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(26,127,116,.22);
+    border: 1px solid rgba(42,170,156,.45);
+    color: var(--teal-light);
+    font-size: .75rem;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.08;
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto 20px;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero-sub {
+    font-size: 1.08rem;
+    color: rgba(255,255,255,.68);
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.65;
+    position: relative;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 600;
+    font-size: .95rem;
+    padding: 14px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background .2s, transform .2s;
+    position: relative;
+  }
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ── SECTION HEADER ── */
+  .section { padding: 72px 24px; max-width: 1120px; margin: 0 auto; }
+  .section-label {
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: .98rem;
+    line-height: 1.7;
+    max-width: 640px;
+    margin-bottom: 48px;
+  }
+
+  /* ── CALL CARDS ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    border: 1px solid rgba(0,0,0,.07);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 20px rgba(0,0,0,.06);
+    transition: transform .25s, box-shadow .25s;
+    animation: fadeUp .6s ease both;
+  }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,0,0,.12); }
+  .card:nth-child(1) { animation-delay: .05s; }
+  .card:nth-child(2) { animation-delay: .15s; }
+  .card:nth-child(3) { animation-delay: .25s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-accent {
+    height: 5px;
+    width: 100%;
+  }
+  .card-accent.teal  { background: linear-gradient(90deg, var(--teal), var(--teal-light)); }
+  .card-accent.gold  { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+  .card-accent.navy  { background: linear-gradient(90deg, var(--navy), #2a4a7a); }
+
+  .card-body { padding: 32px 30px 24px; flex: 1; }
+
+  .card-icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+  }
+  .card-icon.teal { background: rgba(26,127,116,.1); }
+  .card-icon.gold { background: rgba(232,160,32,.12); }
+  .card-icon.navy { background: rgba(13,34,64,.08); }
+
+  .card-num {
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+
+  .card p {
+    font-size: .92rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: .78rem;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 100px;
+    background: var(--cream);
+    color: var(--text);
+    border: 1px solid rgba(0,0,0,.07);
+  }
+
+  .card-footer {
+    padding: 0 30px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: .88rem;
+    font-weight: 600;
+    padding: 11px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all .2s;
+    cursor: pointer;
+  }
+  .btn-primary-teal { background: var(--teal); color: #fff; }
+  .btn-primary-teal:hover { background: var(--teal-light); }
+  .btn-primary-gold { background: var(--gold); color: var(--navy); }
+  .btn-primary-gold:hover { background: var(--gold-light); }
+  .btn-primary-navy { background: var(--navy); color: #fff; }
+  .btn-primary-navy:hover { background: #1a3860; }
+  .btn-outline {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid rgba(0,0,0,.12);
+    font-size: .83rem;
+    font-weight: 400;
+    padding: 9px 16px;
+  }
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* ── SCHEDULE STRIP ── */
+  .schedule-strip {
+    background: var(--navy);
+    padding: 56px 24px;
+  }
+  .schedule-inner { max-width: 1120px; margin: 0 auto; }
+  .schedule-inner .section-title { color: var(--white); margin-bottom: 6px; }
+  .schedule-inner .section-desc { color: rgba(255,255,255,.55); margin-bottom: 40px; }
+  .schedule-inner .section-label { color: var(--gold); }
+
+  .schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255,255,255,.05);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .schedule-table th {
+    text-align: left;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.4);
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    background: rgba(0,0,0,.15);
+  }
+  .schedule-table td {
+    padding: 18px 20px;
+    font-size: .9rem;
+    color: rgba(255,255,255,.82);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    vertical-align: middle;
+  }
+  .schedule-table tr:last-child td { border-bottom: none; }
+  .schedule-table tr:hover td { background: rgba(255,255,255,.04); }
+  .schedule-dot {
+    display: inline-block;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+  .dot-teal { background: var(--teal-light); }
+  .dot-gold { background: var(--gold); }
+  .dot-blue { background: #4a9edd; }
+  .schedule-name { font-weight: 500; color: var(--white); }
+  .schedule-link {
+    font-size: .8rem;
+    color: var(--teal-light);
+    text-decoration: none;
+    border: 1px solid rgba(42,170,156,.3);
+    padding: 4px 12px;
+    border-radius: 100px;
+    white-space: nowrap;
+    transition: all .2s;
+  }
+  .schedule-link:hover { background: rgba(42,170,156,.12); border-color: var(--teal-light); }
+
+  /* ── ASSET GOAL BANNER ── */
+  .asset-banner {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+    border-radius: 16px;
+    padding: 40px 44px;
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    margin: 56px 24px;
+    max-width: 1072px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 8px 32px rgba(26,127,116,.3);
+  }
+  .asset-banner-icon { font-size: 2.2rem; flex-shrink: 0; }
+  .asset-banner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .asset-banner p { color: rgba(255,255,255,.85); font-size: .93rem; line-height: 1.65; }
+  .asset-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .asset-tag {
+    background: rgba(255,255,255,.2);
+    color: var(--white);
+    font-size: .75rem;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  /* ── AI COHORT ── */
+  .ai-section {
+    background: linear-gradient(135deg, #0d2240 0%, #1a3a60 60%, #0d4a44 100%);
+    padding: 72px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .ai-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(42,170,156,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .ai-inner { max-width: 640px; margin: 0 auto; position: relative; }
+  .ai-badge {
+    display: inline-block;
+    background: rgba(232,160,32,.18);
+    border: 1px solid rgba(232,160,32,.4);
+    color: var(--gold-light);
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+  .ai-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .ai-section p { color: rgba(255,255,255,.65); font-size: 1rem; line-height: 1.7; margin-bottom: 36px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 36px 24px;
+    text-align: center;
+  }
+  footer p { color: rgba(255,255,255,.35); font-size: .82rem; }
+  footer a { color: var(--teal-light); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 720px) {
+    .hero { padding: 52px 20px 60px; }
+    .asset-banner { flex-direction: column; padding: 28px 24px; margin: 32px 16px; }
+    .schedule-table thead { display: none; }
+    .schedule-table tr { display: block; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .schedule-table td { display: block; padding: 4px 20px; border: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<header class="hero">
+  <div class="hero-badge">Greater Pittsburgh Nonprofit Partnership</div>
+  <h1>GPNP <span>Community Calls</span></h1>
+  <p class="hero-sub">Virtual, responsive spaces for ecosystem connection — from emergent policy issues to structured capacity building. Every session, every month.</p>
+  <a href="#calls" class="hero-cta">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Explore All Calls
+  </a>
+</header>
+
+<!-- ══════════ ASSET GOAL BANNER ══════════ -->
+<div class="asset-banner">
+  <div class="asset-banner-icon">🎯</div>
+  <div>
+    <h3>Every Session Ships One Usable Asset</h3>
+    <p>Each call is designed so participants walk away with something immediately actionable — built together, ready to use.</p>
+    <div class="asset-examples">
+      <span class="asset-tag">Templates</span>
+      <span class="asset-tag">Checklists</span>
+      <span class="asset-tag">Worksheets</span>
+      <span class="asset-tag">Prompt Packs</span>
+      <span class="asset-tag">Budget Tools</span>
+      <span class="asset-tag">Policy Trackers</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CARDS ══════════ -->
+<section class="section" id="calls">
+  <div class="section-label">Monthly Programming</div>
+  <h2 class="section-title">Three Ways to Stay Connected</h2>
+  <p class="section-desc">Open to all TFF & GPNP ecosystem members. Join one or join all — each call serves a distinct purpose in the community's work.</p>
+
+  <div class="cards-grid">
+
+    <!-- Card 1 -->
+    <div class="card">
+      <div class="card-accent teal"></div>
+      <div class="card-body">
+        <div class="card-icon teal">🌐</div>
+        <div class="card-num">Call 01</div>
+        <h3>Call for Community Solutions</h3>
+        <p>A virtual, responsive space for discussing emergent issues that require community response and input. An onramp for new and existing ecosystem members to stay up-to-date on TFF &amp; GPNP priorities.</p>
+        <div class="card-meta">
+          <span class="meta-chip">📅 2nd Monday of the Month</span>
+          <span class="meta-chip">🕙 10:00 AM</span>
+          <span class="meta-chip">💻 Virtual</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="https://bit.ly/4qewhU5" target="_blank" rel="noopener" class="btn btn-primary-teal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Register / Join
+        </a>
+        <a href="https://theforbesfunds-my.sharepoint.com/:w:/r/personal/preethi_forbesfunds_org/_layouts/15/Doc.aspx?sourcedoc=%7BFF68CC02-6015-4B1A-9C82-6B09A9968E4F%7D&file=2026%20Call%20for%20Community%20Solutions.docx&action=default&mobileredirect=true" target="_blank" rel="noopener" class="btn btn-outline">
+          📄 2026 Schedule &amp; Agenda
+        </a>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <div class="card-accent gold"></div>
+      <div class="card-body">
+        <div class="card-icon gold">📚</div>
+        <div class="card-num">Call 02</div>
+        <h3>Nonprofit Masterclass (Learning Webinar)</h3>
+        <p>Structured, grant-required capacity building training paired with practical tools — delivered by Funders, Beneficiaries, and Subject Matter Experts. Designed so every session produces one take-home asset.</p>
+        <div class="card-meta">
+          <span class="meta-chip">📅 4th Friday of the Month</span>
+          <span class="meta-chip">🕙 10:00 AM</span>
+          <span class="meta-chip">🎓 Structured Training</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="https://bit.ly/49l6VxN" target="_blank" rel="noopener" class="btn btn-primary-gold">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Register / Join
+        </a>
+        <a href="https://theforbesfunds-my.sharepoint.com/:w:/g/personal/preethi_forbesfunds_org/IQC0VmC18J-2SaevJ52V-YD_AVynE7pHmXLPMuLdD_OV79s?e=XywUHB" target="_blank" rel="noopener" class="btn btn-outline">
+          📄 2026 Schedule &amp; Agenda
+        </a>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <div class="card-accent navy"></div>
+      <div class="card-body">
+        <div class="card-icon navy">🏛️</div>
+        <div class="card-num">Call 03</div>
+        <h3>Public Policy Committee Meeting</h3>
+        <p>A convening space for the Public Policy Committee to track, discuss, and respond to legislative and policy developments affecting the nonprofit sector in Greater Pittsburgh.</p>
+        <div class="card-meta">
+          <span class="meta-chip">📅 3rd Wednesday of the Month</span>
+          <span class="meta-chip">🕙 10:00 AM</span>
+          <span class="meta-chip">📋 Committee</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a href="https://bit.ly/3LtAG6v" target="_blank" rel="noopener" class="btn btn-primary-navy">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Register / Join
+        </a>
+        <a href="https://theforbesfunds-my.sharepoint.com/:w:/r/personal/preethi_forbesfunds_org/_layouts/15/Doc.aspx?sourcedoc=%7B0232C5B2-69A4-4987-81D7-FBEB6199D4F6%7D&file=2026%20Public%20Policy%20meetings.docx&action=default&mobileredirect=true" target="_blank" rel="noopener" class="btn btn-outline">
+          📄 2026 Schedule &amp; Agenda
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ SCHEDULE STRIP ══════════ -->
+<div class="schedule-strip">
+  <div class="schedule-inner">
+    <div class="section-label">At a Glance</div>
+    <h2 class="section-title">Monthly Rhythm</h2>
+    <p class="section-desc">All calls are virtual and open to TFF &amp; GPNP ecosystem members. Add them to your calendar now.</p>
+
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th>Call</th>
+          <th>Week</th>
+          <th>Day &amp; Time</th>
+          <th>Register</th>
+          <th>Agenda Doc</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <span class="schedule-dot dot-teal"></span>
+            <span class="schedule-name">Call for Community Solutions</span>
+          </td>
+          <td>2nd week</td>
+          <td>Monday · 10:00 AM</td>
+          <td><a href="https://bit.ly/4qewhU5" target="_blank" rel="noopener" class="schedule-link">Register →</a></td>
+          <td><a href="https://theforbesfunds-my.sharepoint.com/:w:/r/personal/preethi_forbesfunds_org/_layouts/15/Doc.aspx?sourcedoc=%7BFF68CC02-6015-4B1A-9C82-6B09A9968E4F%7D&file=2026%20Call%20for%20Community%20Solutions.docx&action=default&mobileredirect=true" target="_blank" rel="noopener" class="schedule-link">View Doc →</a></td>
+        </tr>
+        <tr>
+          <td>
+            <span class="schedule-dot dot-blue"></span>
+            <span class="schedule-name">Public Policy Committee Meeting</span>
+          </td>
+          <td>3rd week</td>
+          <td>Wednesday · 10:00 AM</td>
+          <td><a href="https://bit.ly/3LtAG6v" target="_blank" rel="noopener" class="schedule-link">Register →</a></td>
+          <td><a href="https://theforbesfunds-my.sharepoint.com/:w:/r/personal/preethi_forbesfunds_org/_layouts/15/Doc.aspx?sourcedoc=%7B0232C5B2-69A4-4987-81D7-FBEB6199D4F6%7D&file=2026%20Public%20Policy%20meetings.docx&action=default&mobileredirect=true" target="_blank" rel="noopener" class="schedule-link">View Doc →</a></td>
+        </tr>
+        <tr>
+          <td>
+            <span class="schedule-dot dot-gold"></span>
+            <span class="schedule-name">Nonprofit Masterclass (Learning Webinar)</span>
+          </td>
+          <td>4th week</td>
+          <td>Friday · 10:00 AM</td>
+          <td><a href="https://bit.ly/49l6VxN" target="_blank" rel="noopener" class="schedule-link">Register →</a></td>
+          <td><a href="https://theforbesfunds-my.sharepoint.com/:w:/g/personal/preethi_forbesfunds_org/IQC0VmC18J-2SaevJ52V-YD_AVynE7pHmXLPMuLdD_OV79s?e=XywUHB" target="_blank" rel="noopener" class="schedule-link">View Doc →</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════ AI COHORT ══════════ -->
+<section class="ai-section">
+  <div class="ai-inner">
+    <div class="ai-badge">✨ New — Fall 2026</div>
+    <h2>AI Cohort for Nonprofits</h2>
+    <p>Ready to explore how AI can strengthen your nonprofit's work? Apply to join our fall cohort — a structured learning community for nonprofit leaders navigating AI tools and strategy.</p>
+    <a href="https://www.surveymonkey.com/r/L79XBFZ" target="_blank" rel="noopener" class="btn btn-primary-gold" style="font-size:1rem; padding:15px 36px; border-radius:10px;">
+      Apply for the Fall Cohort
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <p>© 2026 Greater Pittsburgh Nonprofit Partnership &amp; The Forbes Funds &nbsp;·&nbsp; Questions? <a href="mailto:info@forbesfunds.org">info@forbesfunds.org</a></p>
+</footer>
+
+</body>
+</html>
